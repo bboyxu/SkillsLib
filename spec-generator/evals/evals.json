@@ -1,0 +1,23 @@
+{
+  "skill_name": "spec-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我有个Unity项目中需要写一个\"自动光照布局\"模块的Spec。这个模块接收一组灯光GameObject作为输入，自动在场景中找到最优的灯光位置和角度，输出调整后的灯光Transform。核心算法是用球面搜索+评分函数的方式。请帮我生成L2模块级Spec。",
+      "expected_output": "一份结构化的L2模块级Spec文件，包含YAML元信息头、范围边界表格、核心目标、接口契约、Given-When-Then验收标准",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "请帮我为以下需求生成Spec：一个Unity编辑器工具，可以在Inspector面板中预览和对比不同构图预设的评分结果。支持6种预设（外景、楼栋、楼层、层内区域、设备组、随机美学），可以导入导出预设参数为JSON。",
+      "expected_output": "一份L1系统级Spec（编辑器工具）+ 可能一份L2模块级Spec，含YAML元信息头、包含/不包含表格、Given-When-Then验收标准",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "帮我根据这个类的代码生成一份L3任务级Spec：\n\n```csharp\npublic class RuleOfThirdsScorer : ICompositionScorer\n{\n    public float Score(SearchContext context, Vector3 cameraPosition, \n                       Vector3 focusPoint, float fov, SearchVariant variant)\n    {\n        Vector3 forward = (focusPoint - cameraPosition).normalized;\n        CameraMath.BuildCameraBasis(forward, out Vector3 right, out Vector3 up);\n        Vector3 offset = context.weightedVisualCenter - focusPoint;\n        float localX = Vector3.Dot(offset, right);\n        float localY = Vector3.Dot(offset, up);\n        float distance = Vector3.Distance(cameraPosition, focusPoint);\n        float tanFov = Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad);\n        float aspect = context.aspect;\n        float screenX = 0.5f + localX / (distance * tanFov * aspect);\n        float screenY = 0.5f + localY / (distance * tanFov);\n        screenX = Mathf.Clamp01(screenX);\n        screenY = Mathf.Clamp01(screenY);\n        float[] idealX = { 1f/3f, 2f/3f };\n        float[] idealY = { 1f/3f, 2f/3f };\n        float minDistance = float.MaxValue;\n        for (int ix = 0; ix < idealX.Length; ix++)\n            for (int iy = 0; iy < idealY.Length; iy++)\n            {\n                float dx = screenX - idealX[ix];\n                float dy = screenY - idealY[iy];\n                float dist = Mathf.Sqrt(dx*dx + dy*dy);\n                minDistance = Mathf.Min(minDistance, dist);\n            }\n        return 1f - minDistance / Mathf.Sqrt(2f);\n    }\n}",
+      "expected_output": "一份L3任务级Spec，含YAML元信息头、parent_spec引用、算法步骤说明、Given-When-Then验收标准（含AC-RT-001完美三分、AC-RT-002最差偏离、AC-RT-003分数范围）",
+      "files": []
+    }
+  ]
+}
