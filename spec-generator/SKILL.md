@@ -99,7 +99,6 @@ description: |
 每个 Spec 文件必须以 YAML front matter 开头，遵循以下规范：
 
 ```yaml
----
 spec_id: "L1-SYS-001"
 title: "系统名称 — 简短描述"
 version: "1.0"
@@ -109,7 +108,6 @@ status: "draft"
 tags: ["Tag1", "Tag2"]
 parent_spec: ~
 sub_specs: []
----
 ```
 
 **命名规则**：
